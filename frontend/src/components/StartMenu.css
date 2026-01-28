@@ -1,0 +1,154 @@
+.start-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  z-index: 99998;
+}
+
+.start-menu {
+  position: fixed;
+  bottom: 42px;
+  left: 2px;
+  width: 280px;
+  max-height: 500px;
+  background: var(--win98-bg);
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-bottom: 2px solid var(--win98-border-darker);
+  border-right: 2px solid var(--win98-border-darker);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* Hide the search bar for retro look */
+.start-menu-search {
+  display: none;
+}
+
+.start-menu-pinned {
+  flex: 1;
+  padding: 4px 0;
+  overflow-y: auto;
+}
+
+/* Hide the section header */
+.start-menu-section-header {
+  display: none;
+}
+
+/* The grid should be a vertical list */
+.start-menu-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+/* Each menu item is a row with icon + label */
+.start-menu-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--win98-text);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.start-menu-item:hover {
+  background: var(--win98-highlight);
+  color: var(--win98-highlight-text);
+}
+
+.start-menu-item:active {
+  background: var(--win98-highlight);
+  color: var(--win98-highlight-text);
+}
+
+.start-menu-item-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.start-menu-item-label {
+  font-size: 14px;
+  text-align: left;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Footer with power button at bottom */
+.start-menu-footer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 4px 0;
+  border-top: 1px solid var(--win98-border-darker);
+  margin-top: auto;
+}
+
+/* Hide the user section */
+.start-menu-user {
+  display: none;
+}
+
+.start-menu-user-avatar {
+  display: none;
+}
+
+/* Power/Shut Down button */
+.start-menu-power {
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  color: var(--win98-text);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+}
+
+.start-menu-power:hover {
+  background: var(--win98-highlight);
+  color: var(--win98-highlight-text);
+}
+
+.start-menu-power svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.start-menu-power::after {
+  content: 'Shut Down...';
+}
+

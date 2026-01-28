@@ -1,0 +1,58 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Windows 98 Retro Theme Variables */
+:root {
+  --win98-bg: #c0c0c0;
+  --win98-titlebar: #000080;
+  --win98-titlebar-inactive: #808080;
+  --win98-text: #000000;
+  --win98-text-light: #ffffff;
+  --win98-border-light: #ffffff;
+  --win98-border-dark: #808080;
+  --win98-border-darker: #404040;
+  --win98-button-face: #c0c0c0;
+  --win98-window-bg: #c0c0c0;
+  --win98-input-bg: #ffffff;
+  --win98-link: #0000ff;
+  --win98-link-visited: #800080;
+  --win98-highlight: #000080;
+  --win98-highlight-text: #ffffff;
+}
+
+body {
+  font-family: "MS Sans Serif", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  background: #008080;
+  font-size: 14px;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+}
+
+/* Classic 3D Border Mixins via classes */
+.win98-raised {
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-bottom: 2px solid var(--win98-border-darker);
+  border-right: 2px solid var(--win98-border-darker);
+}
+
+.win98-sunken {
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+}
+

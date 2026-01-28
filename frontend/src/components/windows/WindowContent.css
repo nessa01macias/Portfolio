@@ -1,0 +1,1268 @@
+/* Window Background Variable - Change this to update all windows at once */
+/* For VIDEO backgrounds: set --window-bg-type to 'video' and --window-bg-src to your video path */
+/* For IMAGE backgrounds: set --window-bg-type to 'image' and --window-bg-src to your image path */
+:root {
+  --window-bg-type: 'video';  /* 'video' or 'image' */
+  --window-bg-src: '/background.mp4';
+  --window-bg-image: url('/resources/trees.jpg'); /* fallback for older code */
+}
+
+/* Window background container for video/image */
+.window-bg-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.window-bg-video,
+.window-bg-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+/* Profile Window */
+.window-content-profile {
+  padding: 16px;
+  color: var(--win98-text);
+  background: var(--win98-bg);
+}
+
+.profile-header {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--win98-border-dark);
+}
+
+.profile-image-container {
+  flex-shrink: 0;
+}
+
+.profile-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  background: var(--win98-input-bg);
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 20px;
+  margin-bottom: 6px;
+  color: var(--win98-text);
+  font-weight: bold;
+}
+
+.profile-title {
+  font-size: 14px;
+  color: var(--win98-text);
+  margin-bottom: 6px;
+}
+
+.profile-email {
+  font-size: 13px;
+  color: var(--win98-link);
+  text-decoration: underline;
+}
+
+.profile-email:hover {
+  color: var(--win98-link);
+}
+
+.profile-description {
+  margin-bottom: 20px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.profile-description p {
+  margin-bottom: 10px;
+}
+
+.profile-socials {
+  margin-bottom: 16px;
+}
+
+.profile-socials h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: var(--win98-text);
+  font-weight: bold;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.social-link {
+  color: var(--win98-link);
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+.social-link:hover {
+  color: var(--win98-link);
+}
+
+.profile-status {
+  margin-top: 16px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  background: var(--win98-input-bg);
+  border-top: 1px solid var(--win98-border-darker);
+  border-left: 1px solid var(--win98-border-darker);
+  border-bottom: 1px solid var(--win98-border-light);
+  border-right: 1px solid var(--win98-border-light);
+  font-weight: normal;
+  color: var(--win98-text);
+  font-size: 13px;
+}
+
+/* About Window - System Properties Dialog Style */
+.window-content-about.properties-style {
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.properties-tabs {
+  display: flex;
+  background: var(--win98-bg);
+  padding: 3px 3px 0 3px;
+  position: relative;
+  z-index: 1;
+}
+
+.properties-tab {
+  padding: 4px 16px;
+  font-size: 11px;
+  background: var(--win98-button-face);
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-darker);
+  margin-right: 2px;
+  cursor: pointer;
+  color: var(--win98-text);
+}
+
+.properties-tab.active {
+  background: var(--win98-bg);
+  border-bottom: 2px solid var(--win98-bg);
+  margin-bottom: -2px;
+  padding-bottom: 6px;
+  font-weight: bold;
+}
+
+.properties-content {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.properties-header {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--win98-border-dark);
+}
+
+.properties-avatar {
+  flex-shrink: 0;
+}
+
+.properties-avatar img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+}
+
+.properties-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.properties-field {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+.properties-field label {
+  font-weight: bold;
+  min-width: 80px;
+  color: var(--win98-text);
+}
+
+.properties-value {
+  color: var(--win98-text);
+}
+
+.status-active {
+  color: #008000;
+  font-weight: bold;
+}
+
+.properties-section {
+  margin-bottom: 16px;
+}
+
+.properties-group {
+  margin-bottom: 12px;
+}
+
+.properties-group-title {
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: var(--win98-text);
+}
+
+.properties-group-content {
+  font-size: 12px;
+  padding: 6px 8px;
+  background: var(--win98-input-bg);
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  color: var(--win98-text);
+}
+
+.properties-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.properties-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--win98-text);
+  line-height: 1.4;
+}
+
+.checkbox-checked {
+  color: #000080;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.properties-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--win98-border-dark);
+}
+
+.properties-button {
+  padding: 6px 20px;
+  font-size: 11px;
+  font-weight: normal;
+  text-align: center;
+  text-decoration: none;
+  color: var(--win98-text);
+  background: var(--win98-button-face);
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-bottom: 2px solid var(--win98-border-darker);
+  border-right: 2px solid var(--win98-border-darker);
+  cursor: pointer;
+  min-width: 75px;
+}
+
+.properties-button:hover {
+  background: var(--win98-button-face);
+  filter: brightness(1.05);
+}
+
+.properties-button:active {
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  padding: 7px 19px 5px 21px;
+}
+
+/* Minesweeper Window */
+.window-content-minesweeper {
+  padding: 12px;
+  background-image: var(--window-bg-image);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.mine-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 6px 8px;
+  background: var(--win98-bg);
+  border-top: 3px solid var(--win98-border-darker);
+  border-left: 3px solid var(--win98-border-darker);
+  border-bottom: 3px solid var(--win98-border-light);
+  border-right: 3px solid var(--win98-border-light);
+  flex-shrink: 0;
+}
+
+.mine-counter,
+.mine-timer {
+  background: #000;
+  color: #ff0000;
+  font-family: 'Courier New', monospace;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  min-width: 60px;
+  text-align: center;
+}
+
+.mine-reset {
+  width: 36px;
+  height: 36px;
+  font-size: 24px;
+  padding: 0;
+  background: var(--win98-button-face);
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-bottom: 2px solid var(--win98-border-darker);
+  border-right: 2px solid var(--win98-border-darker);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mine-reset:active {
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+}
+
+.mine-grid {
+  border-top: 3px solid var(--win98-border-darker);
+  border-left: 3px solid var(--win98-border-darker);
+  border-bottom: 3px solid var(--win98-border-light);
+  border-right: 3px solid var(--win98-border-light);
+  padding: 0;
+  background: var(--win98-bg);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.mine-row {
+  display: flex;
+}
+
+.mine-cell {
+  width: 30px;
+  height: 30px;
+  background: var(--win98-button-face);
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-bottom: 2px solid var(--win98-border-darker);
+  border-right: 2px solid var(--win98-border-darker);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.mine-cell.revealed {
+  background: var(--win98-bg);
+  border: 1px solid var(--win98-border-dark);
+  cursor: default;
+}
+
+.mine-cell.mine {
+  background: #ff0000;
+}
+
+.mine-cell.number-1 { color: #0000ff; }
+.mine-cell.number-2 { color: #008000; }
+.mine-cell.number-3 { color: #ff0000; }
+.mine-cell.number-4 { color: #000080; }
+.mine-cell.number-5 { color: #800000; }
+.mine-cell.number-6 { color: #008080; }
+.mine-cell.number-7 { color: #000000; }
+.mine-cell.number-8 { color: #808080; }
+
+.mine-message {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--win98-text);
+  text-align: center;
+  padding: 8px;
+  background: #ffffcc;
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  flex-shrink: 0;
+}
+
+.mine-instructions {
+  font-size: 11px;
+  color: var(--win98-border-dark);
+  text-align: center;
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+
+/* Experience Window - File Explorer Mode */
+.window-content-experience {
+  padding: 0;
+  color: var(--win98-text);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.window-content-experience.explorer-mode {
+  padding: 0;
+}
+
+.explorer-container {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  border-bottom: 1px solid var(--win98-border-dark);
+}
+
+.explorer-tree {
+  width: 45%;
+  min-width: 200px;
+  border-right: 1px solid var(--win98-border-dark);
+  padding: 4px 6px;
+  overflow-y: auto;
+  background: var(--win98-input-bg);
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  margin: 4px;
+}
+
+.tree-root {
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 2px;
+  padding: 1px 4px;
+}
+
+.tree-icon {
+  margin-right: 4px;
+}
+
+.tree-folder {
+  margin-left: 8px;
+}
+
+.tree-folder-header {
+  font-size: 12px;
+  padding: 1px 4px;
+  cursor: default;
+  display: flex;
+  align-items: center;
+}
+
+.tree-folder-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.folder-label {
+  font-size: 10px;
+  color: var(--win98-border-dark);
+  font-style: italic;
+}
+
+.tree-folder-items {
+  margin-left: 12px;
+  border-left: 1px dotted var(--win98-border-dark);
+  padding-left: 6px;
+}
+
+.tree-file {
+  font-size: 11px;
+  padding: 1px 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  margin: 1px 0;
+}
+
+.tree-file:hover {
+  background: var(--win98-highlight);
+  color: var(--win98-highlight-text);
+}
+
+.tree-file.selected {
+  background: var(--win98-highlight);
+  color: var(--win98-highlight-text);
+}
+
+.tree-filename {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.explorer-content {
+  flex: 1;
+  padding: 4px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.file-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--win98-border-dark);
+  font-size: 13px;
+}
+
+.file-viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--win98-input-bg);
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+}
+
+.file-viewer-header {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: white;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+.file-viewer-content {
+  flex: 1;
+  padding: 8px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.file-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.file-company {
+  font-size: 12px;
+  color: var(--win98-text);
+  margin-bottom: 1px;
+}
+
+.file-period {
+  font-size: 11px;
+  color: var(--win98-border-dark);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.file-description {
+  margin-bottom: 8px;
+  white-space: pre-line;
+}
+
+.file-bullets {
+  margin-left: 16px;
+  margin-bottom: 8px;
+}
+
+.file-bullets li {
+  margin-bottom: 4px;
+}
+
+.file-learned {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--win98-border-dark);
+  font-style: italic;
+}
+
+.file-learned strong {
+  font-style: normal;
+}
+
+/* Career Stats Bar */
+.career-stats {
+  display: flex;
+  gap: 12px;
+  padding: 4px 8px;
+  background: var(--win98-bg);
+  border-top: 1px solid var(--win98-border-light);
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+
+.career-stats span {
+  white-space: nowrap;
+}
+
+/* Founder.exe Dialog */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100000;
+}
+
+.system-dialog {
+  background: var(--win98-bg);
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-bottom: 2px solid var(--win98-border-darker);
+  border-right: 2px solid var(--win98-border-darker);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  min-width: 320px;
+  max-width: 400px;
+}
+
+.dialog-titlebar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: white;
+  padding: 3px 6px;
+  font-size: 13px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dialog-close {
+  background: var(--win98-button-face);
+  border-top: 1px solid var(--win98-border-light);
+  border-left: 1px solid var(--win98-border-light);
+  border-bottom: 1px solid var(--win98-border-darker);
+  border-right: 1px solid var(--win98-border-darker);
+  width: 16px;
+  height: 14px;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--win98-text);
+}
+
+.dialog-close:active {
+  border-top: 1px solid var(--win98-border-darker);
+  border-left: 1px solid var(--win98-border-darker);
+  border-bottom: 1px solid var(--win98-border-light);
+  border-right: 1px solid var(--win98-border-light);
+}
+
+.dialog-content {
+  padding: 20px;
+  font-size: 13px;
+}
+
+.dialog-text {
+  margin-bottom: 16px;
+  font-weight: bold;
+}
+
+.dialog-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+}
+
+.dialog-checklist li {
+  margin-bottom: 8px;
+  padding-left: 8px;
+}
+
+.dialog-status {
+  margin-top: 16px;
+  font-style: italic;
+  color: var(--win98-border-dark);
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px 20px;
+}
+
+.dialog-btn {
+  padding: 6px 24px;
+  background: var(--win98-button-face);
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-bottom: 2px solid var(--win98-border-darker);
+  border-right: 2px solid var(--win98-border-darker);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  min-width: 80px;
+}
+
+.dialog-btn:hover {
+  background: #d4d4d4;
+}
+
+.dialog-btn:active {
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  background: #b0b0b0;
+}
+
+/* File metadata in tree */
+.tree-file-meta {
+  margin-left: auto;
+  font-size: 9px;
+  color: var(--win98-border-dark);
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tree-file.selected .tree-file-meta,
+.tree-file:hover .tree-file-meta {
+  color: var(--win98-highlight-text);
+}
+
+/* README file at root */
+.readme-file {
+  margin-left: 8px;
+  font-weight: bold;
+}
+
+.readme-content {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Loading bar in dialog */
+.dialog-loading-bar {
+  width: 100%;
+  height: 18px;
+  background: var(--win98-input-bg);
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  margin: 8px 0;
+}
+
+.loading-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #000080, #1084d0);
+}
+
+.dialog-loading-text {
+  margin: 0 0 4px 0;
+  font-weight: bold;
+}
+
+.dialog-loading-percent {
+  text-align: center;
+  font-size: 12px;
+  color: var(--win98-border-dark);
+  margin: 0 0 16px 0;
+}
+
+/* Stats separator */
+.stats-separator {
+  color: var(--win98-border-dark);
+}
+
+/* Projects Window - Explorer Mode */
+.window-content-projects {
+  padding: 0;
+  color: var(--win98-text);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.window-content-projects.explorer-mode {
+  padding: 0;
+}
+
+/* Project-specific styles - uses .file-learned from Experience for consistency */
+
+.project-tech-stack {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--win98-border-dark);
+  font-size: 11px;
+  color: var(--win98-border-dark);
+}
+
+.project-link-btn {
+  display: inline-block;
+  margin-top: 12px;
+  color: #0000ff;
+  text-decoration: underline;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.project-link-btn:hover {
+  color: #800080;
+}
+
+.project-link-btn:visited {
+  color: #800080;
+}
+
+/* Project screenshot */
+.project-screenshot {
+  margin-bottom: 12px;
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  overflow: hidden;
+}
+
+.project-screenshot img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Project tagline */
+.project-tagline {
+  font-size: 13px;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+/* Project stats */
+.project-stats {
+  font-size: 12px;
+  color: var(--win98-border-dark);
+  margin: 8px 0;
+}
+
+/* Project header + badge */
+.project-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-badge {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 6px;
+  background: #ffffcc;
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+}
+
+.project-meta {
+  font-size: 11px;
+  color: var(--win98-border-dark);
+  margin: 2px 0 8px 0;
+  font-style: italic;
+}
+
+/* Project sections (validation/decision/built-with) */
+.project-section {
+  margin: 10px 0;
+  padding: 8px 10px;
+  background: var(--win98-input-bg);
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.project-decision {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 8px 0 12px 0;
+}
+
+.project-section strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.project-validation {
+  padding-left: 12px;
+}
+
+.project-validation div {
+  margin-bottom: 4px;
+}
+
+.project-built-with {
+  margin: 10px 0 6px 0;
+  font-size: 11px;
+  color: var(--win98-border-dark);
+  font-style: italic;
+}
+
+/* Academic Window - Explorer Mode */
+.window-content-academic {
+  padding: 0;
+  color: var(--win98-text);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.window-content-academic.explorer-mode {
+  padding: 0;
+}
+
+/* Clickable folder headers */
+.tree-folder-header.clickable {
+  cursor: pointer;
+}
+
+.tree-folder-header.clickable:hover {
+  background: var(--win98-highlight);
+  color: var(--win98-highlight-text);
+}
+
+/* Publication list styles - simple format */
+.publication-list-simple {
+  margin: 12px 0;
+}
+
+.pub-item-simple {
+  margin-bottom: 10px;
+  padding-left: 8px;
+}
+
+.pub-header {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.pub-meta {
+  font-size: 11px;
+  color: var(--win98-border-dark);
+  padding-left: 20px;
+}
+
+/* Open source styles */
+.opensource-section {
+  margin: 10px 0;
+}
+
+.opensource-section strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.ds-desc {
+  font-size: 11px;
+  color: var(--win98-border-dark);
+}
+
+.opensource-total {
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+/* Thesis styles */
+.thesis-full-title {
+  font-style: italic;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.thesis-impact {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--win98-border-dark);
+  font-style: italic;
+  font-size: 12px;
+}
+
+/* Academic note */
+.academic-note {
+  font-size: 11px;
+  color: var(--win98-border-dark);
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* Skills Window */
+.window-content-skills {
+  padding: 16px;
+  color: var(--win98-text);
+  background: var(--win98-bg);
+}
+
+.window-content-skills h2 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: var(--win98-text);
+  font-weight: bold;
+  border-bottom: 1px solid var(--win98-border-dark);
+  padding-bottom: 6px;
+}
+
+.skills-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skills-category h3 {
+  font-size: 14px;
+  color: var(--win98-text);
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--win98-input-bg);
+  border-top: 1px solid var(--win98-border-darker);
+  border-left: 1px solid var(--win98-border-darker);
+  border-bottom: 1px solid var(--win98-border-light);
+  border-right: 1px solid var(--win98-border-light);
+  font-size: 13px;
+  color: var(--win98-text);
+}
+
+.skills-subcategory {
+  margin-bottom: 12px;
+}
+
+.skills-subcategory strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--win98-text);
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.skills-research-list {
+  margin-left: 20px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.skills-research-list li {
+  margin-bottom: 6px;
+}
+
+/* Contact Window */
+.window-content-contact {
+  padding: 16px;
+  color: var(--win98-text);
+  background-image: var(--window-bg-image);
+  background-size: cover;
+  background-position: center;
+}
+
+.window-content-contact h2 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: var(--win98-text);
+  font-weight: bold;
+  border-bottom: 1px solid var(--win98-border-dark);
+  padding-bottom: 6px;
+}
+
+.contact-content {
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.contact-intro {
+  margin-bottom: 12px;
+}
+
+.contact-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.contact-cta-button {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.message-box {
+  background: var(--win98-bg);
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-bottom: 2px solid var(--win98-border-darker);
+  border-right: 2px solid var(--win98-border-darker);
+  margin-top: 8px;
+}
+
+.message-box-title {
+  background: linear-gradient(90deg, var(--win98-titlebar), #1084d0);
+  color: var(--win98-text-light);
+  padding: 3px 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.message-box-content {
+  padding: 10px;
+  background: var(--win98-input-bg);
+  border-top: 1px solid var(--win98-border-darker);
+}
+
+.message-field {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.message-body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  padding: 8px;
+  margin: 8px 0 10px 0;
+  background: var(--win98-input-bg);
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+}
+
+.windows-button {
+  padding: 6px 20px;
+  background: var(--win98-button-face);
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-bottom: 2px solid var(--win98-border-darker);
+  border-right: 2px solid var(--win98-border-darker);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--win98-text);
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.windows-button:hover {
+  background: #d4d4d4;
+}
+
+.windows-button:active {
+  border-top: 2px solid var(--win98-border-darker);
+  border-left: 2px solid var(--win98-border-darker);
+  border-bottom: 2px solid var(--win98-border-light);
+  border-right: 2px solid var(--win98-border-light);
+  background: #b0b0b0;
+}
+

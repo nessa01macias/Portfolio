@@ -1,0 +1,211 @@
+.window {
+  position: absolute;
+  background: var(--win98-bg);
+  border-top: 2px solid var(--win98-border-light);
+  border-left: 2px solid var(--win98-border-light);
+  border-bottom: 2px solid var(--win98-border-darker);
+  border-right: 2px solid var(--win98-border-darker);
+  box-shadow: 1px 1px 0 var(--win98-border-darker);
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+  min-height: 200px;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.window-titlebar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: var(--win98-text-light);
+  padding: 3px 4px;
+  display: flex;
+  align-items: center;
+  cursor: move;
+  user-select: none;
+  font-size: 14px;
+  font-weight: bold;
+  height: 28px;
+  pointer-events: auto;
+}
+
+.window-title-icon {
+  margin-right: 6px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.window-title-icon svg {
+  width: 18px;
+  height: 18px;
+  color: var(--win98-text-light);
+}
+
+.window-title-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--win98-text-light);
+  pointer-events: none;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.window-titlebar-buttons {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.window-button {
+  width: 18px;
+  height: 18px;
+  border-top: 1px solid var(--win98-border-light);
+  border-left: 1px solid var(--win98-border-light);
+  border-bottom: 1px solid var(--win98-border-darker);
+  border-right: 1px solid var(--win98-border-darker);
+  background: var(--win98-button-face);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--win98-text);
+  position: relative;
+  pointer-events: auto;
+  font-size: 12px;
+  font-weight: bold;
+  font-family: "Marlett", "MS Sans Serif", sans-serif;
+}
+
+.window-button:hover {
+  background: #dfdfdf;
+}
+
+.window-button:active {
+  border-top: 1px solid var(--win98-border-darker);
+  border-left: 1px solid var(--win98-border-darker);
+  border-bottom: 1px solid var(--win98-border-light);
+  border-right: 1px solid var(--win98-border-light);
+  background: #b0b0b0;
+}
+
+.window-button.close:hover {
+  background: #dfdfdf;
+}
+
+.window-button.minimize::before {
+  content: '';
+  width: 10px;
+  height: 2px;
+  background: var(--win98-text);
+  position: absolute;
+  bottom: 3px;
+}
+
+.window-button.close::before {
+  content: '✕';
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1;
+  font-family: "MS Sans Serif", sans-serif;
+}
+
+.window-button.close span {
+  display: none;
+}
+
+.window-menu {
+  display: flex;
+  background: var(--win98-bg);
+  padding: 2px 0;
+  border-bottom: 1px solid var(--win98-border-dark);
+  gap: 0;
+}
+
+.window-menu-item {
+  padding: 3px 10px;
+  font-size: 13px;
+  color: var(--win98-text);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+}
+
+.window-menu-item:hover {
+  background: var(--win98-highlight);
+  color: var(--win98-highlight-text);
+}
+
+.window-content {
+  flex: 1;
+  background: var(--win98-bg);
+  padding: 12px;
+  overflow: auto;
+  color: var(--win98-text);
+  pointer-events: auto;
+  font-size: 13px;
+}
+
+.window-content * {
+  pointer-events: auto;
+}
+
+.window-content a,
+.window-content button,
+.window-content input,
+.window-content textarea {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.window-content a {
+  cursor: pointer;
+  color: var(--win98-link);
+}
+
+.window-content a:visited {
+  color: var(--win98-link-visited);
+}
+
+.window-resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  background: transparent;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.window-resize-handle::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(135deg,
+      transparent 0%, transparent 30%,
+      var(--win98-border-light) 30%, var(--win98-border-light) 35%,
+      var(--win98-border-dark) 35%, var(--win98-border-dark) 40%,
+      transparent 40%, transparent 50%,
+      var(--win98-border-light) 50%, var(--win98-border-light) 55%,
+      var(--win98-border-dark) 55%, var(--win98-border-dark) 60%,
+      transparent 60%, transparent 70%,
+      var(--win98-border-light) 70%, var(--win98-border-light) 75%,
+      var(--win98-border-dark) 75%, var(--win98-border-dark) 80%,
+      transparent 80%
+    );
+}
+
